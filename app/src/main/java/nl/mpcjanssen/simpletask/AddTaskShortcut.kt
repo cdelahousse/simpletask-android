@@ -31,6 +31,9 @@ import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
+import androidx.core.content.pm.ShortcutInfoCompat
+import androidx.core.content.pm.ShortcutManagerCompat
+import androidx.core.graphics.drawable.IconCompat
 
 class AddTaskShortcut : ThemedNoActionBarActivity() {
 
@@ -45,14 +48,14 @@ class AddTaskShortcut : ThemedNoActionBarActivity() {
         val shortcutIntent = Intent(Intent.ACTION_MAIN)
         shortcutIntent.setClassName(this, AddTask::class.java.name)
 
-        val intent = Intent()
-        intent.putExtra(Intent.EXTRA_SHORTCUT_INTENT, shortcutIntent)
-        intent.putExtra(Intent.EXTRA_SHORTCUT_NAME,
-                getString(R.string.shortcut_addtask_name))
-        val iconResource = Intent.ShortcutIconResource.fromContext(this,
-                R.drawable.ic_launcher)
-        intent.putExtra(Intent.EXTRA_SHORTCUT_ICON_RESOURCE, iconResource)
+        // Launchers ignore the legacy EXTRA_SHORTCUT_* result for apps targeting Android 8+
+        val shortcutInfo = ShortcutInfoCompat.Builder(this, "add_task_shortcut")
+                .setShortLabel(getString(R.string.shortcut_addtask_name))
+                .setIcon(IconCompat.createWithResource(this, R.drawable.ic_launcher))
+                .setIntent(shortcutIntent)
+                .build()
 
+        val intent = ShortcutManagerCompat.createShortcutResultIntent(this, shortcutInfo)
         setResult(Activity.RESULT_OK, intent)
     }
 
