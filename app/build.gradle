@@ -55,8 +55,8 @@ android {
     //noinspection GroovyMissingReturnStatement
 
     defaultConfig {
-        versionName "11.0.2-fork.2"
-        versionCode 11000002
+        versionName "11.0.2-fork.3"
+        versionCode 11000003
         buildConfigField "String", "GIT_VERSION", "\"" + androidGitVersion.name() + "\""
         multiDexEnabled false
         minSdkVersion 26
