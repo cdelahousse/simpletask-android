@@ -1,5 +1,32 @@
 ﻿# Changelog
 
+## 11.0.2-fork.3
+
+- Fix the "Add Task" home-screen shortcut, which current launchers refused to add.
+
+## 11.0.2-fork.2
+
+- Security: other apps can no longer read the task list, history or the stored Dropbox login through the app's share provider.
+- Requires Android 8.0 or newer.
+- Fix a duplicate task when editing after the list reloaded.
+- Fix a crash in the list/tag dialog when no tasks are checked.
+- Fix a rare case where an older save could overwrite newer changes to the todo file.
+- The list refreshes at midnight again (due and threshold dates).
+- Widget: tapping a task opens the app with the widget's filter again.
+- Bottom buttons stay above the keyboard; status bar and title bar fixes.
+- Sharing: a large task list is no longer sent as an old copy; sharing no longer leaves an invisible screen that blocks touches.
+- Russian translation fixes; blank Polish and Portuguese labels now show English.
+
+## 11.0.2-fork.1 (shown in the app as 11.0.1)
+
+- First release of this maintained fork (installs as a separate app).
+- Fix Dropbox login on current Dropbox servers.
+- Fix local-file (cloudless) setup on Android 11+: uses the "All files access" permission.
+- The Dropbox sync spinner no longer spins forever when the todo file is missing.
+- Targets current Android (edge-to-edge layout fixes).
+- Ask for notification permission (Android 13+) before pinning tasks.
+- Fix a crash when adding a task with trailing spaces.
+
 ## 11.0.1
 
 - Add setting to enable task dragging for #1186 (BETA)
