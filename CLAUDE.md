@@ -48,6 +48,10 @@ Default branch: `maintenance/modernize`. Upstream's `master` is kept untouched f
 Push a tag `v<upstream version>-fork.<n>` (e.g. `v11.0.2-fork.2`). CI builds signed release APKs and
 attaches them to a GitHub Release.
 
+Bump `versionCode` by 1 over the previous release, and set `versionName` to the tag without the
+leading `v`. Only our own releases matter: the fork has its own package IDs and signing key.
+Every bump shows the changelog overlay (`assets/changelog.en.md`) once on first launch.
+
 ## Watch for
 
 - Android raising its minimum target SDK for installs: bump `targetSdk`/`compileSdk` as a small step.
